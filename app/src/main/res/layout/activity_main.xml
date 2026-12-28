@@ -1,0 +1,87 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EEF2F7">
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:text="Распознавание образов — TensorFlow Lite"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#0F172A"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:text="Лабораторная работа №8 — Динамическое обновление модели"
+            android:textSize="13sp"
+            android:textColor="#475569"
+            android:layout_marginBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvVersion"
+            android:text="Версия модели: v1 (bundled)"
+            android:textStyle="bold"
+            android:textColor="#1D4ED8"
+            android:padding="8dp"
+            android:background="#DBEAFE"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:text="Готово"
+            android:padding="8dp"
+            android:layout_marginTop="8dp"
+            android:background="#DCFCE7"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvMeta"
+            android:text="Файл: — | Инференс: —"
+            android:textSize="13sp"
+            android:textColor="#475569"
+            android:layout_marginTop="8dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <TextView
+            android:id="@+id/tvResults"
+            android:text="Ожидание..."
+            android:textSize="15sp"
+            android:padding="12dp"
+            android:layout_marginTop="8dp"
+            android:background="#FFFFFF"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnV1"
+            android:text="1. Инференс v1 (bundled)"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnUpdate"
+            android:text="2. Обновить модель с сервера (v2)"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+
+        <Button
+            android:id="@+id/btnV2"
+            android:text="3. Инференс v2 (обновлённая)"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"/>
+    </LinearLayout>
+</ScrollView>

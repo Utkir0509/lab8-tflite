@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "url": "https://raw.githubusercontent.com/Utkir0509/lab8-tflite/main/remote/model_v2.tflite",
+  "sha256": "9823d9e16ee0803aaf2c6869c5639c5b4a85414f07da2505285c888bf1f0fa02",
+  "size_bytes": 3827504,
+  "notes": "Updated MobileNetV2 (dynamic-range int8)"
+}

@@ -1,0 +1,60 @@
+
+name: Android Build and Dynamic Model Update Test
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.4
+
+      - name: Build debug APK
+        run: gradle assembleDebug
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run Android Emulator and screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          arch: x86_64
+          profile: pixel_5
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            adb shell am start -n com.mospolytech.lab8tflite/.MainActivity --es mode v1
+            sleep 10
+            adb exec-out screencap -p > simulator_v1.png
+            adb shell am force-stop com.mospolytech.lab8tflite
+            adb shell am start -n com.mospolytech.lab8tflite/.MainActivity --es mode update
+            sleep 12
+            adb exec-out screencap -p > simulator_v2_updated.png
+            adb logcat -d > logcat.txt
+            grep -E "LAB8_" logcat.txt || true
+
+      - name: Upload screenshots and logs
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-simulator-screenshots
+          path: |
+            simulator_v1.png
+            simulator_v2_updated.png
+            logcat.txt
